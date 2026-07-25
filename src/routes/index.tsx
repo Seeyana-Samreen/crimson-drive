@@ -1,24 +1,73 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import { SmoothScroll } from "@/components/SmoothScroll";
+import { CustomCursor } from "@/components/CustomCursor";
+import { CinematicReveal } from "@/components/CinematicReveal";
+import { Navbar } from "@/components/Navbar";
+import { ScrollProgress } from "@/components/ScrollProgress";
+import { Hero } from "@/components/Hero";
+import { Performance } from "@/components/Performance";
+import { Gallery } from "@/components/Gallery";
+import { Interior } from "@/components/Interior";
+import { Engine } from "@/components/Engine";
+import { Technology } from "@/components/Technology";
+import { Configurator } from "@/components/Configurator";
+import { Driving } from "@/components/Driving";
+import { CTA } from "@/components/CTA";
+import { Footer } from "@/components/Footer";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "SHADOWED — BMW M4 Competition · Power Lives in the Shadows" },
+      {
+        name: "description",
+        content:
+          "A cinematic tribute to the BMW M4 Competition G82. Matte black, deep red LED, carbon craft — a private showroom experience.",
+      },
+      { property: "og:title", content: "SHADOWED — BMW M4 Competition" },
+      {
+        property: "og:description",
+        content: "Power lives in the shadows. A cinematic BMW M4 Competition experience.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [revealed, setRevealed] = useState(false);
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <SmoothScroll>
+      <div className="relative bg-black text-white">
+        <AnimatePresence>
+          {!revealed && <CinematicReveal onDone={() => setRevealed(true)} />}
+        </AnimatePresence>
+
+        {revealed && (
+          <>
+            <ScrollProgress />
+            <Navbar />
+            <CustomCursor />
+          </>
+        )}
+
+        <main>
+          <Hero />
+          <Performance />
+          <Gallery />
+          <Interior />
+          <Engine />
+          <Technology />
+          <Configurator />
+          <Driving />
+          <CTA />
+          <Footer />
+        </main>
+      </div>
+    </SmoothScroll>
   );
 }
