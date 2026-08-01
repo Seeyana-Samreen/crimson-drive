@@ -189,7 +189,7 @@ export function Orbit360() {
                   : ""
               }
               aria-hidden={i !== 0}
-              className="absolute inset-0 h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-contain md:object-cover"
               style={{ opacity: i === 0 ? 1 : 0 }}
             />
           ))}
