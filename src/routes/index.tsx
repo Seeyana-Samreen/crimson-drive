@@ -16,6 +16,9 @@ import { Configurator } from "@/components/Configurator";
 import { Driving } from "@/components/Driving";
 import { CTA } from "@/components/CTA";
 import { Footer } from "@/components/Footer";
+import { Orbit360 } from "@/components/orbit/Orbit360";
+import { EndingScene } from "@/components/EndingScene";
+import { SoundToggle } from "@/components/SoundToggle";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -52,11 +55,13 @@ function Index() {
             <ScrollProgress />
             <Navbar />
             <CustomCursor />
+            <SoundToggle />
           </>
         )}
 
         <main>
           <Hero />
+          <Orbit360 />
           <Performance />
           <Gallery />
           <Interior />
@@ -66,7 +71,9 @@ function Index() {
           <Driving />
           <CTA />
           <Footer />
+          <EndingScene />
         </main>
+
       </div>
     </SmoothScroll>
   );

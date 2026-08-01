@@ -176,3 +176,22 @@
 @utility animate-scan {
   animation: bmw-scan 6s linear infinite;
 }
+
+@keyframes bmw-dust {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(24px, -140px, 0);
+    opacity: 0;
+  }
+}
+
+@utility animate-dust {
+  animation: bmw-dust linear infinite;
+}
