@@ -1,6 +1,9 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 export function Particles({ count = 36 }: { count?: number }) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
   const dots = useMemo(
     () =>
       Array.from({ length: count }, (_, i) => ({
@@ -15,12 +18,14 @@ export function Particles({ count = 36 }: { count?: number }) {
     [count],
   );
 
+  if (!mounted) return null;
+
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
       {dots.map((d) => (
         <span
           key={d.id}
-          className="absolute rounded-full bg-white animate-dust"
+          className="animate-dust absolute rounded-full bg-white"
           style={{
             left: `${d.left}%`,
             top: `${d.top}%`,
