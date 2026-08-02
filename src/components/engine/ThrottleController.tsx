@@ -105,8 +105,8 @@ export function ThrottleController() {
                   ref={track}
                   onPointerDown={(e) => {
                     if (!running) return;
+                    e.preventDefault();
                     dragging.current = true;
-                    (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
                     applyFromPointer(e.clientY);
                   }}
                   role="slider"
