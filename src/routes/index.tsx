@@ -82,7 +82,7 @@ function Index() {
   return (
     <EngineProvider>
       <SmoothScroll>
-        <div id="experience-shell" className="relative bg-black text-white">
+        <div className="relative bg-black text-white">
           <AnimatePresence>
             {stage === "key" && <DigitalKey onDone={() => setStage("reveal")} />}
           </AnimatePresence>
@@ -117,7 +117,7 @@ function Index() {
             )}
           </AnimatePresence>
 
-          <main>
+          <main id="experience-shell" style={{ willChange: "transform" }}>
             <Hero />
             <Orbit360 />
             <Performance />
