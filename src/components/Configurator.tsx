@@ -20,6 +20,9 @@ export function Configurator() {
   const [build, setBuild] = useState<Build>(DEFAULT_BUILD);
   const [saved, setSaved] = useState(false);
   const [showroom, setShowroom] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
   // bump on every change → drives the cinematic camera breathing motion
   const [pulse, setPulse] = useState(0);
 
