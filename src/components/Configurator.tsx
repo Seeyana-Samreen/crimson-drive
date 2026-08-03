@@ -382,9 +382,14 @@ export function Configurator() {
         </div>
       </div>
 
-      <AnimatePresence>
-        {showroom && <Showroom build={build} onExit={() => setShowroom(false)} />}
-      </AnimatePresence>
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {showroom && <Showroom build={build} onExit={() => setShowroom(false)} />}
+          </AnimatePresence>,
+          document.body,
+        )}
+
     </section>
   );
 }
