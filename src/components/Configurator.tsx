@@ -1,6 +1,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { Showroom } from "./configurator/Showroom";
+
 import {
   Build,
   CALIPERS,
