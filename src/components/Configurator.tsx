@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { Showroom } from "./configurator/Showroom";
+import { useBuild } from "./configurator/BuildContext";
 
 import {
   Build,
@@ -17,34 +18,19 @@ import {
 } from "./configurator/config";
 
 export function Configurator() {
-  const [build, setBuild] = useState<Build>(DEFAULT_BUILD);
+  const { build, setOption, reset: resetBuild, revision, price, code, customised } = useBuild();
   const [saved, setSaved] = useState(false);
   const [showroom, setShowroom] = useState(false);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
-  // bump on every change → drives the cinematic camera breathing motion
-  const [pulse, setPulse] = useState(0);
-
-  const price = useMemo(() => buildPrice(build), [build]);
-  const customised = useMemo(
-    () =>
-      build.paint.id !== DEFAULT_BUILD.paint.id ||
-      build.wheel.id !== DEFAULT_BUILD.wheel.id ||
-      build.caliper.id !== DEFAULT_BUILD.caliper.id ||
-      build.interior.id !== DEFAULT_BUILD.interior.id,
-    [build],
-  );
-
   const set = <K extends keyof Build>(key: K, value: Build[K]) => {
-    setBuild((b) => ({ ...b, [key]: value }));
-    setPulse((p) => p + 1);
+    setOption(key, value);
     setSaved(false);
   };
 
   const reset = () => {
-    setBuild(DEFAULT_BUILD);
-    setPulse((p) => p + 1);
+    resetBuild();
     setSaved(false);
   };
 
@@ -85,7 +71,7 @@ export function Configurator() {
           {/* ——— LIVE PREVIEW ——— */}
           <div className="flex flex-col gap-6">
             <motion.div
-              key={pulse}
+              key={revision}
               initial={{ scale: 1.012 }}
               animate={{ scale: 1 }}
               transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
@@ -186,7 +172,7 @@ export function Configurator() {
               <Spec k="Wheels" v={build.wheel.name} />
               <Spec k="Calipers" v={build.caliper.name} />
               <Spec k="Interior" v={build.interior.name} />
-              <Spec k="Build Code" v={buildCode(build)} />
+              <Spec k="Build Code" v={code} />
               <Spec k="Power" v={SPECS.power} />
               <Spec k="Torque" v={SPECS.torque} />
               <Spec k="0–100 km/h" v={SPECS.sprint} />
@@ -374,7 +360,7 @@ export function Configurator() {
                   <div className="text-[10px] tracking-[0.3em] text-[#c1121f]">
                     BUILD SAVED
                   </div>
-                  <div className="mt-2 text-white/70">{buildCode(build)}</div>
+                  <div className="mt-2 text-white/70">{code}</div>
                   <div className="mt-1 text-white/45">
                     {build.paint.name} · {build.wheel.code} · {build.caliper.name} ·{" "}
                     {build.interior.name}
@@ -390,7 +376,7 @@ export function Configurator() {
       {mounted &&
         createPortal(
           <AnimatePresence>
-            {showroom && <Showroom build={build} onExit={() => setShowroom(false)} />}
+            {showroom && <Showroom onExit={() => setShowroom(false)} />}
           </AnimatePresence>,
           document.body,
         )}
