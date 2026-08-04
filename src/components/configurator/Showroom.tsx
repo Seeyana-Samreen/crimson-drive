@@ -9,14 +9,23 @@ type Props = {
 
 type Phase = "preparing" | "lights" | "arrival" | "hero" | "interactive";
 
-const CAMERAS = [
-  { id: "wide", label: "Wide", scale: 1.0, x: 0, y: 0 },
-  { id: "front34", label: "Front 3/4", scale: 1.25, x: 4, y: 2 },
-  { id: "lights", label: "Headlights", scale: 2.1, x: 18, y: 6 },
-  { id: "badge", label: "Badge", scale: 2.4, x: 8, y: 2 },
-  { id: "carbon", label: "Carbon", scale: 2.0, x: -14, y: 10 },
-  { id: "side", label: "Side", scale: 1.5, x: -18, y: 3 },
-  { id: "rear", label: "Rear", scale: 1.4, x: -26, y: 0 },
+type CameraSubject = "exterior" | "wheel" | "interior";
+
+const CAMERAS: Array<{
+  id: string;
+  label: string;
+  subject: CameraSubject;
+  scale: number;
+  x: number;
+  y: number;
+}> = [
+  { id: "wide", label: "Wide", subject: "exterior", scale: 1.0, x: 0, y: 0 },
+  { id: "front34", label: "Front 3/4", subject: "exterior", scale: 1.25, x: 4, y: 2 },
+  { id: "lights", label: "Headlights", subject: "exterior", scale: 2.1, x: 18, y: 6 },
+  { id: "badge", label: "Badge", subject: "exterior", scale: 2.4, x: 8, y: 2 },
+  { id: "wheels", label: "Wheels", subject: "wheel", scale: 1, x: 0, y: 0 },
+  { id: "interior", label: "Interior", subject: "interior", scale: 1, x: 0, y: 0 },
+  { id: "side", label: "Side", subject: "exterior", scale: 1.5, x: -18, y: 3 },
 ];
 
 export function Showroom({ onExit }: Props) {
@@ -154,7 +163,7 @@ export function Showroom({ onExit }: Props) {
           ))}
       </div>
 
-      {/* SCENE 03/04 — the personalised car + cinematic camera */}
+      {/* SCENE 03/04 — every view reads directly from the shared build */}
       <motion.div
         className="absolute inset-0 flex items-center justify-center"
         animate={{
@@ -169,13 +178,72 @@ export function Showroom({ onExit }: Props) {
         }}
         style={{ willChange: "transform, opacity" }}
       >
-        <img
-          src={build.paint.image}
-          alt={`BMW M4 Competition in ${build.paint.name}`}
-          className="h-full w-full object-cover"
-          width={1536}
-          height={960}
-        />
+        <AnimatePresence mode="sync" initial={false}>
+          {camera.subject === "exterior" && (
+            <motion.img
+              key={`paint-${build.paint.id}`}
+              src={build.paint.image}
+              alt={`BMW M4 Competition in ${build.paint.name}`}
+              initial={{ opacity: 0, scale: 1.015 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-0 h-full w-full object-cover"
+              width={1536}
+              height={960}
+            />
+          )}
+
+          {camera.subject === "wheel" && (
+            <motion.div
+              key={`wheel-${build.wheel.id}-${build.caliper.id}`}
+              initial={{ opacity: 0, scale: 1.04 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-0 flex items-center justify-center bg-black"
+            >
+              <img
+                src={build.wheel.image}
+                alt={`${build.wheel.name} with ${build.caliper.name} brake calipers`}
+                className="h-full w-full object-contain"
+                width={768}
+                height={768}
+              />
+              <motion.span
+                key={build.caliper.id}
+                initial={{ opacity: 0, scale: 0.7 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="absolute left-[34%] top-1/2 h-[12%] min-h-10 w-[4.5%] min-w-3 -translate-y-1/2 rounded-full"
+                style={{
+                  background: build.caliper.hex,
+                  boxShadow: `0 0 28px ${build.caliper.hex}`,
+                }}
+              />
+              <BuildViewLabel eyebrow="WHEEL & BRAKE" title={build.wheel.name} detail={`${build.caliper.name} M calipers`} />
+            </motion.div>
+          )}
+
+          {camera.subject === "interior" && (
+            <motion.div
+              key={`interior-${build.interior.id}`}
+              initial={{ opacity: 0, scale: 1.035 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-0 bg-black"
+            >
+              <img
+                src={build.interior.image}
+                alt={build.interior.name}
+                className="h-full w-full object-cover"
+                width={1280}
+                height={768}
+              />
+              <BuildViewLabel eyebrow="CABIN" title={build.interior.name} detail={build.interior.code} />
+            </motion.div>
+          )}
+        </AnimatePresence>
         {/* moving rim light */}
         <motion.div
           className="pointer-events-none absolute inset-0 mix-blend-screen"
@@ -305,6 +373,24 @@ function Row({ k, v, accent }: { k: string; v: string; accent?: boolean }) {
       <dd className={`text-right text-xs ${accent ? "text-[#c1121f]" : "text-white/85"}`}>
         {v}
       </dd>
+    </div>
+  );
+}
+
+function BuildViewLabel({
+  eyebrow,
+  title,
+  detail,
+}: {
+  eyebrow: string;
+  title: string;
+  detail: string;
+}) {
+  return (
+    <div className="pointer-events-none absolute bottom-[14%] left-6 z-20 md:left-14">
+      <div className="text-[10px] tracking-[0.4em] text-[#c1121f]">/// {eyebrow}</div>
+      <div className="font-display mt-2 text-xl md:text-3xl">{title}</div>
+      <div className="mt-2 text-[10px] tracking-[0.3em] text-white/50">{detail.toUpperCase()}</div>
     </div>
   );
 }

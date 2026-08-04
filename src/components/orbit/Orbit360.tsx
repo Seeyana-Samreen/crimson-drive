@@ -52,15 +52,16 @@ export function Orbit360() {
       setIndex((prev) => (prev === next ? prev : next));
     };
 
+    const section = sectionRef.current;
+    if (!section) return;
+
     const st = ScrollTrigger.create({
-      trigger: sectionRef.current!,
+      trigger: section,
       start: "top top",
       end: "bottom bottom",
-      pin: stageRef.current,
-      pinSpacing: false,
       scrub: reduce ? true : 0.45,
       onUpdate: (self) => {
-        progressRef.current.t = self.progress * N;
+        progressRef.current.t = Math.min(self.progress * N, N - 0.001);
         render();
       },
     });
@@ -71,7 +72,7 @@ export function Orbit360() {
     };
   }, []);
 
-  // ---- showroom mode: idle 15s -> slow auto orbit ---------------------------
+  // ---- showroom mode: idle 15s -> measured four-second chapters ------------
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
     let raf = 0;
@@ -81,7 +82,7 @@ export function Orbit360() {
     const loop = (now: number) => {
       const dt = (now - last) / 1000;
       last = now;
-      driftRef.current += dt * 0.34;
+      driftRef.current += dt * 0.25;
       window.dispatchEvent(new Event("orbit-drift"));
       raf = requestAnimationFrame(loop);
     };
@@ -103,7 +104,7 @@ export function Orbit360() {
     const reset = () => {
       stop();
       clearTimeout(timer);
-      timer = setTimeout(start, 6000);
+      timer = setTimeout(start, 15000);
     };
 
     const events = ["mousemove", "scroll", "keydown", "touchstart", "wheel"];
@@ -156,11 +157,11 @@ export function Orbit360() {
       id="orbit"
       ref={sectionRef}
       aria-label="360 degree BMW M4 Competition showcase"
-      className="relative h-[420svh] bg-black"
+      className="relative h-[320svh] bg-black"
     >
       <div
         ref={stageRef}
-        className="relative h-[100svh] w-full overflow-hidden bg-black"
+        className="sticky top-0 h-[100svh] w-full overflow-hidden bg-black"
       >
         {/* environment: parallax showroom depth */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,rgba(255,255,255,0.07),transparent_60%)]" />
@@ -257,8 +258,8 @@ export function Orbit360() {
                 key={frame.angle}
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10, transition: { duration: 0.12 } }}
-                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                exit={{ opacity: 0, y: -10, transition: { duration: 0.55 } }}
+                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                 className="max-w-xl"
               >
                 <div className="text-[10px] tracking-[0.4em] text-[#c1121f]">

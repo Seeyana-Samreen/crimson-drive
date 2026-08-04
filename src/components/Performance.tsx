@@ -28,7 +28,7 @@ export function Performance() {
   return (
     <section
       id="performance"
-      className="relative overflow-hidden bg-[#050505] py-32 md:py-44"
+      className="relative -mt-px overflow-hidden bg-[#050505] py-24 md:py-36"
     >
       <img
         src={wheelImg}
@@ -43,7 +43,7 @@ export function Performance() {
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-15%" }}
+          viewport={{ once: true, margin: "-5%" }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col gap-6"
         >
@@ -67,7 +67,7 @@ export function Performance() {
               key={s.label}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-10%" }}
+              viewport={{ once: true, margin: "-5%" }}
               transition={{ duration: 0.9, delay: i * 0.12 }}
               className="group relative bg-[#0b0b0b] p-8 transition-all duration-500 hover:bg-[#111111]"
             >
