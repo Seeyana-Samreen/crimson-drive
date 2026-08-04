@@ -257,12 +257,8 @@ export function Orbit360() {
                 key={frame.angle}
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{
-                  duration: 0.24,
-                  ease: [0.22, 1, 0.36, 1],
-                  exit: { duration: 0.12 },
-                }}
+                exit={{ opacity: 0, y: -10, transition: { duration: 0.12 } }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 className="max-w-xl"
               >
                 <div className="text-[10px] tracking-[0.4em] text-[#c1121f]">
