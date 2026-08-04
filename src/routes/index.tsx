@@ -19,6 +19,7 @@ import { Footer } from "@/components/Footer";
 import { Orbit360 } from "@/components/orbit/Orbit360";
 import { EndingScene } from "@/components/EndingScene";
 import { EngineProvider } from "@/components/engine/EngineContext";
+import { BuildProvider } from "@/components/configurator/BuildContext";
 import { DigitalKey } from "@/components/engine/DigitalKey";
 import { ThrottleController } from "@/components/engine/ThrottleController";
 import { Dashboard } from "@/components/engine/Dashboard";
@@ -81,6 +82,7 @@ function Index() {
 
   return (
     <EngineProvider>
+      <BuildProvider>
       <SmoothScroll>
         <div className="relative bg-black text-white">
           <AnimatePresence>
@@ -133,6 +135,7 @@ function Index() {
           </main>
         </div>
       </SmoothScroll>
+      </BuildProvider>
     </EngineProvider>
   );
 }

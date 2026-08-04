@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Showroom } from "./configurator/Showroom";
 import { useBuild } from "./configurator/BuildContext";
@@ -7,13 +7,10 @@ import { useBuild } from "./configurator/BuildContext";
 import {
   Build,
   CALIPERS,
-  DEFAULT_BUILD,
   INTERIORS,
   PAINTS,
   SPECS,
   WHEELS,
-  buildCode,
-  buildPrice,
   formatPrice,
 } from "./configurator/config";
 
