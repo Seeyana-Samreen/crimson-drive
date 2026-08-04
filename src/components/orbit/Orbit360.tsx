@@ -58,7 +58,7 @@ export function Orbit360() {
       end: "bottom bottom",
       pin: stageRef.current,
       pinSpacing: false,
-      scrub: reduce ? true : 1.1,
+      scrub: reduce ? true : 0.45,
       onUpdate: (self) => {
         progressRef.current.t = self.progress * N;
         render();
@@ -81,7 +81,7 @@ export function Orbit360() {
     const loop = (now: number) => {
       const dt = (now - last) / 1000;
       last = now;
-      driftRef.current += dt * 0.06;
+      driftRef.current += dt * 0.34;
       window.dispatchEvent(new Event("orbit-drift"));
       raf = requestAnimationFrame(loop);
     };
@@ -103,7 +103,7 @@ export function Orbit360() {
     const reset = () => {
       stop();
       clearTimeout(timer);
-      timer = setTimeout(start, 15000);
+      timer = setTimeout(start, 6000);
     };
 
     const events = ["mousemove", "scroll", "keydown", "touchstart", "wheel"];
@@ -156,7 +156,7 @@ export function Orbit360() {
       id="orbit"
       ref={sectionRef}
       aria-label="360 degree BMW M4 Competition showcase"
-      className="relative h-[700svh] bg-black"
+      className="relative h-[420svh] bg-black"
     >
       <div
         ref={stageRef}
@@ -182,7 +182,9 @@ export function Orbit360() {
               src={f.src}
               width={1536}
               height={864}
-              loading={i === 0 ? "eager" : "lazy"}
+              loading="eager"
+              decoding="async"
+              fetchPriority={i === 0 ? "high" : "low"}
               alt={
                 i === 0
                   ? "Matte black BMW M4 Competition front view in a dark showroom"
@@ -201,7 +203,7 @@ export function Orbit360() {
 
         {/* hotspots */}
         <div
-          className={`absolute inset-0 transition-opacity duration-1000 ${idle ? "opacity-0" : "opacity-100"}`}
+          className={`absolute inset-0 transition-opacity duration-500 ${idle ? "opacity-0" : "opacity-100"}`}
         >
           {frame.hotspots.map((h) => (
             <button
@@ -253,10 +255,10 @@ export function Orbit360() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={frame.angle}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                exit={{ opacity: 0, y: -10, transition: { duration: 0.12 } }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 className="max-w-xl"
               >
                 <div className="text-[10px] tracking-[0.4em] text-[#c1121f]">

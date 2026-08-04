@@ -1,9 +1,9 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useMemo, useState } from "react";
-import { Build, SPECS, buildPrice, formatPrice, buildCode } from "./config";
+import { useEffect, useState } from "react";
+import { SPECS, formatPrice } from "./config";
+import { useBuild } from "./BuildContext";
 
 type Props = {
-  build: Build;
   onExit: () => void;
 };
 
@@ -19,11 +19,12 @@ const CAMERAS = [
   { id: "rear", label: "Rear", scale: 1.4, x: -26, y: 0 },
 ];
 
-export function Showroom({ build, onExit }: Props) {
+export function Showroom({ onExit }: Props) {
+  // single source of truth — live-synced with the configurator
+  const { build, price, code } = useBuild();
   const [phase, setPhase] = useState<Phase>("preparing");
   const [cam, setCam] = useState(0);
   const [photoMode, setPhotoMode] = useState(false);
-  const price = useMemo(() => buildPrice(build), [build]);
 
   useEffect(() => {
     const timers = [
@@ -223,7 +224,7 @@ export function Showroom({ build, onExit }: Props) {
               </div>
               <div className="font-display mt-3 text-xl tracking-tight">{SPECS.model}</div>
               <div className="mt-1 text-[10px] tracking-[0.3em] text-white/40">
-                {buildCode(build)}
+                {code}
               </div>
               <dl className="mt-6 space-y-2.5 text-xs">
                 <Row k="Paint" v={build.paint.name} />
