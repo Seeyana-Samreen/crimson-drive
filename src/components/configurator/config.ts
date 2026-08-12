@@ -6,6 +6,23 @@ import isleGreen from "@/assets/config/paint-isle-green.jpg";
 import torontoRed from "@/assets/config/paint-toronto-red.jpg";
 import frozenGrey from "@/assets/config/paint-frozen-grey.jpg";
 
+// per-wheel exterior renders (same camera / lighting, wheels only differ)
+import blackSapphire825 from "@/assets/config/paint-black-sapphire-825m.jpg";
+import alpineWhite825 from "@/assets/config/paint-alpine-white-825m.jpg";
+import brooklynGrey825 from "@/assets/config/paint-brooklyn-grey-825m.jpg";
+import portimaoBlue825 from "@/assets/config/paint-portimao-blue-825m.jpg";
+import isleGreen825 from "@/assets/config/paint-isle-green-825m.jpg";
+import torontoRed825 from "@/assets/config/paint-toronto-red-825m.jpg";
+import frozenGrey825 from "@/assets/config/paint-frozen-grey-825m.jpg";
+
+import blackSapphire763 from "@/assets/config/paint-black-sapphire-763m.jpg";
+import alpineWhite763 from "@/assets/config/paint-alpine-white-763m.jpg";
+import brooklynGrey763 from "@/assets/config/paint-brooklyn-grey-763m.jpg";
+import portimaoBlue763 from "@/assets/config/paint-portimao-blue-763m.jpg";
+import isleGreen763 from "@/assets/config/paint-isle-green-763m.jpg";
+import torontoRed763 from "@/assets/config/paint-toronto-red-763m.jpg";
+import frozenGrey763 from "@/assets/config/paint-frozen-grey-763m.jpg";
+
 import wheel826 from "@/assets/config/wheel-826m.jpg";
 import wheel825 from "@/assets/config/wheel-825m.jpg";
 import wheel763 from "@/assets/config/wheel-763m.jpg";
@@ -232,4 +249,23 @@ export function formatPrice(v: number) {
 
 export function buildCode(b: Build) {
   return `M4C-${b.paint.code}-${b.wheel.code}-${b.caliper.id.slice(0, 2).toUpperCase()}-${b.interior.code}`;
+}
+
+/**
+ * Dedicated exterior renders per paint × wheel.
+ * Falls back to the paint's default (826 M jet black) render.
+ */
+const PAINT_WHEEL_RENDERS: Record<string, Record<string, string>> = {
+  "black-sapphire": { "825m": blackSapphire825, "763m": blackSapphire763 },
+  "alpine-white": { "825m": alpineWhite825, "763m": alpineWhite763 },
+  "brooklyn-grey": { "825m": brooklynGrey825, "763m": brooklynGrey763 },
+  "portimao-blue": { "825m": portimaoBlue825, "763m": portimaoBlue763 },
+  "isle-green": { "825m": isleGreen825, "763m": isleGreen763 },
+  "toronto-red": { "825m": torontoRed825, "763m": torontoRed763 },
+  "frozen-grey": { "825m": frozenGrey825, "763m": frozenGrey763 },
+};
+
+/** The exterior render that matches the full configuration (paint + wheels). */
+export function carImage(b: Build) {
+  return PAINT_WHEEL_RENDERS[b.paint.id]?.[b.wheel.id] ?? b.paint.image;
 }

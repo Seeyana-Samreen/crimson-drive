@@ -7,6 +7,7 @@ import { useBuild } from "./configurator/BuildContext";
 import {
   Build,
   CALIPERS,
+  carImage,
   INTERIORS,
   PAINTS,
   SPECS,
@@ -77,8 +78,8 @@ export function Configurator() {
             >
               <AnimatePresence mode="sync">
                 <motion.img
-                  key={build.paint.id}
-                  src={build.paint.image}
+                  key={`${build.paint.id}-${build.wheel.id}`}
+                  src={carImage(build)}
                   alt={`BMW M4 Competition in ${build.paint.name}`}
                   width={1536}
                   height={960}
