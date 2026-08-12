@@ -1,5 +1,40 @@
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
-import { Build, DEFAULT_BUILD, buildCode, buildPrice } from "./config";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+import {
+  Build,
+  CALIPERS,
+  DEFAULT_BUILD,
+  INTERIORS,
+  PAINTS,
+  WHEELS,
+  buildCode,
+  buildPrice,
+} from "./config";
+
+const STORAGE_KEY = "bmw-m4-build";
+
+function restore(): Build | null {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const ids = JSON.parse(raw) as Record<keyof Build, string>;
+    return {
+      paint: PAINTS.find((p) => p.id === ids.paint) ?? DEFAULT_BUILD.paint,
+      wheel: WHEELS.find((w) => w.id === ids.wheel) ?? DEFAULT_BUILD.wheel,
+      caliper: CALIPERS.find((c) => c.id === ids.caliper) ?? DEFAULT_BUILD.caliper,
+      interior:
+        INTERIORS.find((i) => i.id === ids.interior) ?? DEFAULT_BUILD.interior,
+    };
+  } catch {
+    return null;
+  }
+}
 
 type BuildContextValue = {
   /** the single source of truth for the configured vehicle */
@@ -19,6 +54,28 @@ const BuildContext = createContext<BuildContextValue | null>(null);
 export function BuildProvider({ children }: { children: React.ReactNode }) {
   const [build, setBuild] = useState<Build>(DEFAULT_BUILD);
   const [revision, setRevision] = useState(0);
+
+  // hydrate after mount so SSR and the first client render match
+  useEffect(() => {
+    const saved = restore();
+    if (saved) setBuild(saved);
+  }, []);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          paint: build.paint.id,
+          wheel: build.wheel.id,
+          caliper: build.caliper.id,
+          interior: build.interior.id,
+        }),
+      );
+    } catch {
+      /* storage unavailable — configuration stays in memory */
+    }
+  }, [build]);
 
   const setOption = useCallback(
     <K extends keyof Build>(key: K, value: Build[K]) => {

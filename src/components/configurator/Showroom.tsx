@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { SPECS, formatPrice } from "./config";
+import { SPECS, carImage, formatPrice } from "./config";
 import { useBuild } from "./BuildContext";
 
 type Props = {
@@ -181,8 +181,8 @@ export function Showroom({ onExit }: Props) {
         <AnimatePresence mode="sync" initial={false}>
           {camera.subject === "exterior" && (
             <motion.img
-              key={`paint-${build.paint.id}`}
-              src={build.paint.image}
+              key={`paint-${build.paint.id}-${build.wheel.id}`}
+              src={carImage(build)}
               alt={`BMW M4 Competition in ${build.paint.name}`}
               initial={{ opacity: 0, scale: 1.015 }}
               animate={{ opacity: 1, scale: 1 }}
